@@ -1,0 +1,6 @@
+{
+  "name": "SS Sanvi",
+  "description": "YouTube video and audio client based on NewPipe 0.29.3.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

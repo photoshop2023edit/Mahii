@@ -12,11 +12,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build debug APK
-        run: >
-          bash ./gradlew :app:assembleDebug --stacktrace -DskipFormatKtlint
-          -x runKtlint -x runCheckstyle -x checkDependenciesOrder
+      - run: bash ./gradlew :app:assembleDebug --stacktrace -DskipFormatKtlint -x runKtlint -x runCheckstyle -x checkDependenciesOrder
       - uses: actions/upload-artifact@v4
         with:
           name: SS-Sanvi-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

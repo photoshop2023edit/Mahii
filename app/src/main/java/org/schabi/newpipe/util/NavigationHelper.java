@@ -25,9 +25,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.jakewharton.processphoenix.ProcessPhoenix;
 
-import net.newpipe.app.extensions.ContextKt;
-import net.newpipe.app.navigation.Destination;
-
+import org.schabi.newpipe.BuildConfig;
 import org.schabi.newpipe.MainActivity;
 import org.schabi.newpipe.NewPipeDatabase;
 import org.schabi.newpipe.R;
@@ -683,7 +681,12 @@ public final class NavigationHelper {
     }
 
     public static void openAbout(final Context context) {
-        ContextKt.navigateTo(context, Destination.About.INSTANCE);
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.app_name)
+                .setMessage(context.getString(R.string.app_name) + " v" + BuildConfig.VERSION_NAME
+                        + "\nBased on NewPipe (GPL-3.0-or-later)")
+                .setPositiveButton(R.string.ok, null)
+                .show();
     }
 
     public static void openSettings(final Context context) {
